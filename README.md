@@ -1,3 +1,9 @@
+# 📈 Social Media App
+
+This project represents the backend of a social media app, that allows the user to make posts and interact with them. It also contains an AI model capable to analyze sentences in order to extract sentiments. The application is written in Python, using Flask.
+
+## 📄 Instructions:
+
 **Step 1:**: Virtual Environment setup:
 If you don't have a virtual environment created within your project run the following command (make sure you have Python 3.10 installed on your system):
 _python3.10 -m venv .venv_
