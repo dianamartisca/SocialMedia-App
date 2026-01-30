@@ -1,74 +1,110 @@
-# 📈 Social Media App
+# 📱Social Media App Backend
 
-This project represents the backend of a social media app, that allows the user to make posts and interact with them. It also contains an AI model capable to analyze sentences in order to extract sentiments. The application is written in Python, using Flask.
+> A modern backend for a social media platform, built with **Python** & **Flask**. Features post creation, interaction, and AI-powered sentiment analysis.
 
-## 📄 Instructions:
+---
 
-**Step 1:**: Virtual Environment setup:
-If you don't have a virtual environment created within your project run the following command (make sure you have Python 3.10 installed on your system):
-_python3.10 -m venv .venv_
+## 🗂️ Features
 
-Activate the virtual environment:
-_source .venv/bin/activate_ (on MacOS / Linux)
-_.venv/Scripts/activate_ (on Windows)
+- Create, read, update, and delete posts & comments
+- Sentiment analysis for user content (AI-powered)
+- PostgreSQL database integration (via Docker)
+- Unit & integration tests
+- Test coverage reporting
 
-**Step 2:**: Create a Docker container and make sure it works:
-Open the Docker client app that you installed in the previous trainings. Then run this command in a terminal:
-_docker ps_
+---
 
-If there is no container displayed, as in the example below:
-CONTAINER ID   IMAGE      COMMAND                  CREATED       STATUS         PORTS                    NAMES
-59c671a20209   postgres   "docker-entrypoint.s…"   2 weeks ago   Up 8 seconds   0.0.0.0:9000->5432/tcp   my_postgres
+## ⚡ Quickstart
 
-then you will need to create your docker container that will contain the PostgresSQL database that our Flask app will connect to (make sure you run these commands from the directory in which you copied docker-composer.yml):
-_docker-compose up -d_ 
+### 1️⃣ Set Up Virtual Environment
 
-We will check if the container was created by running again docker ps. 
+```bash
+# Python 3.10 required
+python3.10 -m venv .venv
 
-If the container is up and running, then we will connect to the container by running this command:
-_docker exec -it my_postgres psql -U admin -d socialmediadb_
+# Activate:
+# On MacOS/Linux:
+source .venv/bin/activate
+# On Windows:
+.venv\Scripts\activate
+```
 
-The following prompt should be displayed, meaning that the connection was done successfully:
-socialmediadb=# 
+### 2️⃣ Start PostgreSQL with Docker
 
-Try to create a table by writing: _CREATE TABLE test ();_
-You should receive a response that says: CREATE TABLE
-To check that the table was created, write this command to display the tables: _\dt_
+```bash
+# Start Docker container (from project root)
+docker-compose up -d
 
-If everything worked right, a table like this should be displayed to you, in which you should see the test table you just created:
+# Check container is running
+docker ps
 
-         List of relations
- Schema |   Name   | Type  | Owner 
- -------+----------+-------+-------
- public | test     | table | admin
-(1 row)
+# Connect to DB
+docker exec -it my_postgres psql -U admin -d socialmediadb
+```
 
-**Step 3:**: Install the libraries needed for running our Flask app (make sure the venv is active):
+#### (Optional) Test DB Connection
+```sql
+CREATE TABLE test ();
+\dt
+```
 
-_pip install -r requirements.txt_
+---
 
-**Step 4:**: Start the Flask app
+### 3️⃣ Install Dependencies
 
-_flask run_
-Make some calls to the API using Postman to test that the application is up and running and the endpoints work. 
+```bash
+pip install -r requirements.txt
+```
 
-**Step 5:**: Run unit tests
+### 4️⃣ Run the Flask App
 
-Make sure you're in the base directory of your project (e.g. if you're project is called my_app, make sure you are in this directory before starting your flask app).
+```bash
+flask run
+```
 
-Run the tests by providing the test class in which the tests can be found. They will be run one by one. 
-You should have virtual environment active for running the tests.
-_python -m unittest tests.integration_tests.test_posts.PostDatabaseIntegrationTestCase_
+Test endpoints using Postman or similar tools.
 
-Check test coverage by running the tests first, and then execute this command:
-_coverage run -m unittest discover_
+### 5️⃣ Run Tests & Coverage
 
- _-m unittest discover_: this will run the tests using the unittest framework and search for tests automatically by taking those files that start with test_
- 
-To generate a report, run:
-_coverage report_
+```bash
+# Run a specific test class
+python -m unittest tests.integration_tests.test_posts.PostDatabaseIntegrationTestCase
 
-Or run the following command to generate a htmlcov/index.html file. If you open it in your browser, you will find a more detailed report:
-_coverage html_ 
+# Run all tests & check coverage
+coverage run -m unittest discover
+coverage report
+coverage html  # Generates htmlcov/index.html
+```
 
-After you're done, you can remove the coverage data with _coverage erase_. 
+To clean up coverage data:
+```bash
+coverage erase
+```
+
+---
+
+## 📁 Project Structure
+
+```
+SocialMedia-App/
+├── app.py
+├── config.py
+├── docker-compose.yml
+├── requirements.txt
+├── controllers/
+├── models/
+├── routes/
+├── services/
+└── tests/
+```
+
+---
+
+## 🛠️ Tech Stack
+
+- Python 3.10
+- Flask
+- PostgreSQL (Docker)
+- Unittest & Coverage
+
+---
